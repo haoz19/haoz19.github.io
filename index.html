@@ -11,6 +11,8 @@
   <meta property="og:url" content="https://haoz19.github.io" />
   <meta property="og:image" content="https://haoz19.github.io/assets/img/papers/Atlas.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="canonical" href="https://haoz19.github.io/" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&amp;display=swap" rel="stylesheet">
@@ -59,7 +61,20 @@
 
     img { display: block; max-width: 100%; }
     a { color: inherit; text-decoration: none; }
+    [hidden] { display: none !important; }
     ::selection { background: var(--accent-soft); }
+
+    .skip-link {
+      position: fixed;
+      top: 8px;
+      left: 16px;
+      z-index: 100;
+      padding: 10px 16px;
+      background: var(--bg);
+      color: var(--accent);
+      transform: translateY(-150%);
+    }
+    .skip-link:focus { transform: translateY(0); }
 
     :focus-visible {
       outline: 2px solid var(--accent);
@@ -127,6 +142,9 @@
     .nav-links::-webkit-scrollbar { display: none; }
 
     .nav-links a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
       font-size: 14px;
       color: var(--mute);
       white-space: nowrap;
@@ -142,27 +160,26 @@
        Intro
        ========================================================== */
     .intro {
-      display: grid;
-      grid-template-columns: 104px minmax(0, 1fr);
-      gap: 26px;
-      align-items: start;
-      padding: 40px 0 30px;
+      display: flow-root;
+      padding: 52px 0 24px;
     }
 
     .avatar {
-      width: 104px;
-      height: 130px;
+      float: right;
+      width: 144px;
+      height: 180px;
+      margin: 5px 0 24px 40px;
       object-fit: cover;
       object-position: 50% 12%;
       filter: brightness(1.12) contrast(1.02);
-      border-radius: 5px;
+      border-radius: 8px;
       border: 1px solid var(--line);
     }
 
     .intro h1 {
-      font-size: 34px;
+      font-size: 44px;
       letter-spacing: -0.015em;
-      margin-bottom: 4px;
+      margin-bottom: 12px;
     }
 
     .intro h1 span {
@@ -180,7 +197,16 @@
       margin-bottom: 10px;
     }
 
-    .role em { font-style: normal; color: var(--mute); font-weight: 400; }
+    .role em { display: block; font-style: normal; color: var(--mute); font-weight: 400; }
+
+    .eyebrow {
+      margin-bottom: 10px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
 
     .bio {
       font-size: 15.5px;
@@ -199,25 +225,25 @@
       font-size: 14px;
     }
 
-    .contact a, .contact span.wc {
+    .contact a, .contact summary {
       color: var(--accent);
       border: 1px solid var(--line);
       border-radius: 999px;
-      padding: 3px 12px;
+      padding: 5px 12px;
       background: var(--bg);
       transition: background 0.18s ease, border-color 0.18s ease;
       position: relative;
       cursor: pointer;
     }
 
-    .contact a:hover, .contact span.wc:hover {
+    .contact a:hover, .contact summary:hover {
       background: var(--accent-soft);
       border-color: #d3daf1;
     }
 
     .contact .tip {
       position: absolute;
-      bottom: calc(100% + 7px);
+      top: calc(100% + 7px);
       left: 50%;
       transform: translateX(-50%);
       background: var(--ink);
@@ -226,20 +252,21 @@
       padding: 5px 10px;
       border-radius: 5px;
       white-space: nowrap;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.18s ease;
+      z-index: 5;
     }
 
-    .contact span.wc:hover .tip { opacity: 1; }
+    .wechat { position: relative; }
+    .wechat summary { list-style: none; }
+    .wechat summary::-webkit-details-marker { display: none; }
 
     /* ==========================================================
        Sections
        ========================================================== */
-    .sec { padding: 44px 0 8px; }
+    .sec { padding: 32px 0 8px; }
 
     .sec-h {
       display: flex;
+      flex-wrap: wrap;
       align-items: baseline;
       gap: 14px;
       padding-bottom: 10px;
@@ -292,6 +319,33 @@
     }
 
     /* Publications --------------------------------------------- */
+    .pub-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .pub-filters { display: flex; gap: 6px; flex-wrap: wrap; }
+    .pub-filters button {
+      padding: 8px 14px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--bg);
+      color: var(--mute);
+      font: inherit;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .pub-filters button:hover { border-color: var(--accent); }
+    .pub-filters button[aria-pressed="true"] {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .pub-count { font-size: 13px; color: var(--mute); }
+
     .pub {
       display: grid;
       grid-template-columns: 236px minmax(0, 1fr);
@@ -302,6 +356,17 @@
     }
 
     .pub:last-child { border-bottom: none; }
+
+    .pub.featured {
+      padding: 20px;
+      margin: 4px 0 8px;
+      border: 1px solid #dce3f1;
+      border-radius: 8px;
+      background: #f8faff;
+      grid-template-columns: 216px minmax(0, 1fr);
+    }
+
+    .pub-desc { font-size: 14px; margin-top: 8px; color: var(--body); }
 
     /* Paper teasers run from 1.5:1 to 4.5:1, so the plate letterboxes them
        rather than cropping away most of the figure. */
@@ -353,7 +418,7 @@
       font-size: 13.5px;
     }
 
-    .links a { color: var(--accent); border-bottom: 1px solid transparent; transition: border-color 0.18s ease; }
+    .links a { display: inline-flex; align-items: center; min-height: 32px; color: var(--accent); border-bottom: 1px solid transparent; transition: border-color 0.18s ease; }
     .links a:hover { border-bottom-color: var(--accent); }
     .links .stars { color: var(--faint); font-variant-numeric: tabular-nums; }
 
@@ -430,7 +495,11 @@
     }
 
     .more:hover { border-bottom-color: var(--accent); }
-    .hid { display: none; }
+    details > summary.more { display: list-item; width: fit-content; min-height: 32px; }
+    .archive[open] > summary { margin-bottom: 8px; }
+    .archive .when-open { display: none; }
+    .archive[open] .when-open { display: inline; }
+    .archive[open] .when-closed { display: none; }
 
     /* Footer ------------------------------------------------------ */
     .foot {
@@ -454,6 +523,7 @@
     .foot-in a { color: var(--accent); }
 
     @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
       * { transition-duration: .01ms !important; }
     }
 
@@ -467,15 +537,14 @@
       .nav-links { gap: 16px; }
       .nav-links a { font-size: 13px; }
 
-      .intro { grid-template-columns: 80px minmax(0, 1fr); gap: 18px; padding: 28px 0 22px; }
-      .avatar { width: 80px; height: 100px; }
-      .intro h1 { font-size: 27px; }
-      .intro h1 span { display: block; margin: 2px 0 0; font-size: 0.55em; }
+      .intro { padding: 32px 0 12px; }
+      .avatar { width: 108px; height: 135px; margin-left: 24px; }
+      .intro h1 { font-size: 36px; }
 
       .cols, .svc { grid-template-columns: minmax(0, 1fr); gap: 12px; }
       .cols > div + div { margin-top: 18px; }
 
-      .pub { grid-template-columns: 150px minmax(0, 1fr); gap: 16px; }
+      .pub, .pub.featured { grid-template-columns: 150px minmax(0, 1fr); gap: 16px; }
       .pub h3 { font-size: 16.5px; }
 
       .item { grid-template-columns: minmax(0, 1fr); gap: 1px; padding: 9px 0; }
@@ -494,22 +563,34 @@
       .nav-links { gap: 0; width: 100%; justify-content: space-between; }
       .nav-links a { font-size: 12.5px; }
 
-      .pub { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+      .avatar { width: 76px; height: 95px; margin: 2px 0 16px 16px; }
+      .intro h1 { font-size: 32px; }
+      .intro h1 span { display: block; margin: 4px 0 0; font-size: 0.58em; }
+      .eyebrow { font-size: 10px; letter-spacing: 0.07em; }
+      .role { clear: both; font-size: 14px; }
+      .bio { font-size: 15px; }
+      .contact { gap: 8px; }
+      .contact a, .contact summary { min-height: 36px; }
+      .sec-h { gap: 6px 12px; }
+      .pub, .pub.featured { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+      .pub.featured { padding: 16px; }
       .pub-img { max-width: 340px; }
+      .links a, .pub-filters button { min-height: 44px; }
     }
   </style>
 </head>
 
 <body>
+  <a class="skip-link" href="#top">Skip to content</a>
   <header class="nav">
     <div class="nav-in">
       <a href="#top" class="nav-name">Hao Zhang</a>
-      <nav class="nav-wrap">
+      <nav class="nav-wrap" aria-label="Main navigation">
         <ul class="nav-links">
           <li><a href="#top">About</a></li>
           <li><a href="#news">News</a></li>
-          <li><a href="#products">Products</a></li>
           <li><a href="#publications">Publications</a></li>
+          <li><a href="#products">Products</a></li>
           <li><a href="#experience">Experience</a></li>
           <li><a href="#service">Service</a></li>
         </ul>
@@ -517,20 +598,23 @@
     </div>
   </header>
 
-  <main class="wrap" id="top">
+  <main class="wrap" id="top" tabindex="-1">
     <!-- ===================== Intro ===================== -->
     <section class="intro">
-      <img class="avatar" src="assets/img/me/me.webp" alt="Hao Zhang" />
+      <img class="avatar" src="assets/img/me/me.webp" alt="Hao Zhang" width="420" height="740" fetchpriority="high" />
       <div>
+        <p class="eyebrow">World models &amp; 3D / 4D vision</p>
         <h1>Hao Zhang <span>张昊</span></h1>
         <p class="role">
-          Ph.D. Candidate, University of Illinois Urbana-Champaign
-          <em>· Senior Member of Technical Staff, AMD Research (World Labs)</em>
+          Senior Member of Technical Staff, AMD Research (World Labs)
+          <em>Ph.D. Candidate, University of Illinois Urbana-Champaign</em>
         </p>
         <p class="bio">
-          I work on world models, 3D/4D reconstruction and generation, animation and rigging,
-          and differentiable physical simulation. Always open to research collaborations,
-          academic discussions, and mentoring.
+          I work on reconstructing, generating, and animating the 3D world. My research spans
+          world models, 3D/4D vision, animation and rigging, and differentiable physical simulation.
+          I co-led <a href="https://worldlabs.ai/blog/atlas-paper" target="_blank" rel="noopener">Atlas 3D</a>
+          with <a href="https://bardienus.com/" target="_blank" rel="noopener">Bardienus Duisterhof</a>.
+          Always open to research collaborations, academic discussions, and mentoring.
         </p>
         <div class="contact">
           <a href="mailto:haoz19@illinois.edu">Email</a>
@@ -539,7 +623,7 @@
           <a href="https://x.com/HaoZhang623" target="_blank" rel="noopener">X</a>
           <a href="https://www.linkedin.com/in/haoz19/" target="_blank" rel="noopener">LinkedIn</a>
           <a href="https://www.xiaohongshu.com/user/profile/5d7dbb7b00000000010089e3" target="_blank" rel="noopener">小红书</a>
-          <span class="wc">WeChat<span class="tip">zh17603602632</span></span>
+          <details class="wechat"><summary>WeChat</summary><span class="tip">zh17603602632</span></details>
         </div>
       </div>
     </section>
@@ -552,19 +636,20 @@
       </div>
 
       <div class="news">
-        <div class="item"><div class="date">Nov 12, 2026</div><p>World Labs <a href="https://x.com/theworldlabs/status/2120942033401717108" target="_blank" rel="noopener">opened access to <b>Atlas</b></a> to everyone — the Viewfinder and Chisel web apps plus API endpoints (<a href="https://atlas.worldlabs.ai" target="_blank" rel="noopener">try it</a>).<span class="new">New</span></p></div>
+        <div class="item"><div class="date">Dec 8, 2026</div><p>Our <a href="https://arxiv.org/abs/2612.12474" target="_blank" rel="noopener"><b>Atlas technical report</b></a> is out: autoregressive view synthesis from reconstruction to generation. <a href="https://worldlabs.ai/blog/atlas-paper" target="_blank" rel="noopener">Project &amp; results</a>.<span class="new">New</span></p></div>
+        <div class="item"><div class="date">Nov 12, 2026</div><p>World Labs <a href="https://x.com/theworldlabs/status/2120942033401717108" target="_blank" rel="noopener">opened access to <b>Atlas</b></a> to everyone — the Viewfinder and Chisel web apps plus API endpoints (<a href="https://atlas.worldlabs.ai" target="_blank" rel="noopener">try it</a>).</p></div>
         <div class="item"><div class="date">Nov 5, 2026</div><p>World Labs released <a href="https://worldlabs.ai/blog/atlas-realtime" target="_blank" rel="noopener"><b>Frameboy</b></a>, a research preview for exploring <b>Atlas</b> worlds in real time (<a href="https://frameboy.worldlabs.ai" target="_blank" rel="noopener">try it</a>).</p></div>
         <div class="item"><div class="date">Sep 24, 2026</div><p><b>World Tracing</b> (first author) accepted by <b>NeurIPS 2026</b> as a Spotlight.</p></div>
-        <div class="item"><div class="date">Sep 1, 2026</div><p>World Labs released <b>Atlas</b>, a world model for spatial intelligence. I co-led <b>Atlas 3D</b> with <a href="https://bardienus.com/" target="_blank" rel="noopener">Bardienus Duisterhof</a>.</p></div>
-        <div class="item"><div class="date">Jul 19, 2026</div><p><b>FreeOrbit4D</b> accepted by <b>SIGGRAPH 2026</b>.</p></div>
-        <div class="item"><div class="date">Jul 13, 2026</div><p><b>RegHead</b> (<b>ECCV 2026</b>) is out — project page, paper, code, and dataset.</p></div>
-        <div class="item"><div class="date">Jun 12, 2026</div><p><b>World Tracing</b> (first author) is out — paper, project page, code, and live demo are available.</p></div>
-        <div class="item"><div class="date">Feb 20, 2026</div><p><b>RigMo</b> (first author) accepted by <b>CVPR 2026</b>; code and data will be released soon.</p></div>
-        <div class="item"><div class="date">Nov 14, 2025</div><p>Joining <b>World Labs</b> in San Francisco as a Research Scientist Intern from January 2026.</p></div>
-        <div class="item"><div class="date">Sep 18, 2025</div><p><b>SP4D</b> (first author) accepted by <b>NeurIPS 2025</b> as a Spotlight.</p></div>
-        <div class="item"><div class="date">Jun 25, 2025</div><p><b>PhysRig</b> (first author) accepted by <b>ICCV 2025</b>.</p></div>
-
-        <div id="old-news" class="hid">
+        <details class="archive" id="old-news">
+          <summary class="more"><span class="when-closed">Show earlier news</span><span class="when-open">Show less news</span></summary>
+          <div class="item"><div class="date">Sep 1, 2026</div><p>World Labs released <b>Atlas</b>, a world model for spatial intelligence. I co-led <b>Atlas 3D</b> with <a href="https://bardienus.com/" target="_blank" rel="noopener">Bardienus Duisterhof</a>.</p></div>
+          <div class="item"><div class="date">Jul 19, 2026</div><p><b>FreeOrbit4D</b> accepted by <b>SIGGRAPH 2026</b>.</p></div>
+          <div class="item"><div class="date">Jul 13, 2026</div><p><b>RegHead</b> (<b>ECCV 2026</b>) is out — project page, paper, code, and dataset.</p></div>
+          <div class="item"><div class="date">Jun 12, 2026</div><p><b>World Tracing</b> (first author) is out — paper, project page, code, and live demo are available.</p></div>
+          <div class="item"><div class="date">Feb 20, 2026</div><p><b>RigMo</b> (first author) accepted by <b>CVPR 2026</b>; code and data will be released soon.</p></div>
+          <div class="item"><div class="date">Nov 14, 2025</div><p>Joining <b>World Labs</b> in San Francisco as a Research Scientist Intern from January 2026.</p></div>
+          <div class="item"><div class="date">Sep 18, 2025</div><p><b>SP4D</b> (first author) accepted by <b>NeurIPS 2025</b> as a Spotlight.</p></div>
+          <div class="item"><div class="date">Jun 25, 2025</div><p><b>PhysRig</b> (first author) accepted by <b>ICCV 2025</b>.</p></div>
           <div class="item"><div class="date">Jun 2, 2025</div><p>Joined <b>Snap Research</b> (New York) as a Research Scientist Intern.</p></div>
           <div class="item"><div class="date">May 27, 2025</div><p>One paper (first author) accepted by <b>TMLR 2025</b>.</p></div>
           <div class="item"><div class="date">Feb 17, 2025</div><p>Selected as a <b>Meshy Fellowship 2025</b> Finalist.</p></div>
@@ -574,46 +659,7 @@
           <div class="item"><div class="date">Jan 16, 2024</div><p>One paper (first author) accepted by <b>ICLR 2024</b>.</p></div>
           <div class="item"><div class="date">Dec 8, 2023</div><p>One paper (first author) accepted by <b>AAAI 2024</b>.</p></div>
           <div class="item"><div class="date">Oct 24, 2023</div><p>One paper (first author) accepted by <b>WACV 2024</b>.</p></div>
-        </div>
-
-        <button class="more" type="button" id="news-more" aria-expanded="false" aria-controls="old-news">Show earlier news</button>
-      </div>
-    </section>
-
-    <!-- ===================== Products ===================== -->
-    <section id="products" class="sec">
-      <div class="sec-h">
-        <h2>Products</h2>
-        <span class="sub">World Labs</span>
-      </div>
-
-      <div class="pub">
-        <a class="pub-img" href="https://www.worldlabs.ai/blog/atlas" target="_blank" rel="noopener">
-          <img loading="lazy" decoding="async" src="assets/img/papers/Atlas.webp" alt="Atlas" />
-        </a>
-        <div>
-          <div class="venue">World Labs <span class="sep">·</span> Sep 2026</div>
-          <h3><a href="https://www.worldlabs.ai/blog/atlas" target="_blank" rel="noopener">Atlas: A World Model for Spatial Intelligence</a></h3>
-          <p class="note">I co-led <b>Atlas 3D</b> with <a href="https://bardienus.com/" target="_blank" rel="noopener">Bardienus Duisterhof</a> — reconstruction and explicit 3D outputs.</p>
-          <div class="links">
-            <a href="https://www.worldlabs.ai/blog/atlas" target="_blank" rel="noopener">Blog</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="pub">
-        <a class="pub-img" href="https://worldlabs.ai/blog/atlas-realtime" target="_blank" rel="noopener">
-          <img loading="lazy" decoding="async" src="assets/img/papers/Frameboy.webp" alt="Frameboy" />
-        </a>
-        <div>
-          <div class="venue">World Labs <span class="sep">·</span> Nov 2026</div>
-          <h3><a href="https://worldlabs.ai/blog/atlas-realtime" target="_blank" rel="noopener">Frameboy: Atlas in Real-time</a></h3>
-          <p class="note">Research preview for exploring Atlas worlds live in the browser at up to 15 fps.</p>
-          <div class="links">
-            <a href="https://worldlabs.ai/blog/atlas-realtime" target="_blank" rel="noopener">Blog</a>
-            <a href="https://frameboy.worldlabs.ai" target="_blank" rel="noopener">Demo</a>
-          </div>
-        </div>
+        </details>
       </div>
     </section>
 
@@ -624,9 +670,37 @@
         <span class="sub">Selected · <sup>*</sup> equal contribution</span>
       </div>
 
-      <div class="pub">
+      <div class="pub-toolbar" id="pub-toolbar" hidden>
+        <div class="pub-filters" role="group" aria-label="Filter publications by year">
+          <button type="button" data-year="all" aria-pressed="true">All years</button>
+          <button type="button" data-year="2026" aria-pressed="false">2026</button>
+          <button type="button" data-year="2025" aria-pressed="false">2025</button>
+          <button type="button" data-year="2024" aria-pressed="false">2024</button>
+        </div>
+        <span class="pub-count" id="pub-count" role="status" aria-live="polite" aria-atomic="true"></span>
+      </div>
+
+      <article class="pub featured" data-year="2026" id="atlas-paper">
+        <a class="pub-img" href="https://worldlabs.ai/blog/atlas-paper" target="_blank" rel="noopener">
+          <img loading="lazy" decoding="async" src="assets/img/papers/Atlas.webp" alt="Atlas world model" width="960" height="504" />
+        </a>
+        <div>
+          <div class="venue">arXiv 2026 <span class="sep">·</span> Technical report</div>
+          <h3><a href="https://arxiv.org/abs/2612.12474" target="_blank" rel="noopener">Atlas: Autoregressive View Synthesis from Reconstruction to Generation</a></h3>
+          <p class="auth">Atlas Team · including <b>Hao Zhang</b> (core contributor)</p>
+          <p class="note">World Labs</p>
+          <p class="pub-desc">An autoregressive world model unifying reconstruction and generation, with depth and Gaussian splat prediction through Atlas-3D.</p>
+          <div class="links">
+            <a href="https://arxiv.org/abs/2612.12474" target="_blank" rel="noopener">Paper</a>
+            <a href="https://worldlabs.ai/blog/atlas-paper" target="_blank" rel="noopener">Project</a>
+            <a href="https://atlas.worldlabs.ai" target="_blank" rel="noopener">Try Atlas</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="pub" data-year="2026">
         <a class="pub-img" href="https://haoz19.github.io/world-tracing-page/" target="_blank" rel="noopener">
-          <img loading="lazy" decoding="async" src="assets/img/papers/WorldTracing.webp" alt="World Tracing" />
+          <img loading="lazy" decoding="async" src="assets/img/papers/WorldTracing.webp" alt="World Tracing" width="1000" height="684" />
         </a>
         <div>
           <div class="venue">NeurIPS 2026 <span class="sep">·</span> <span class="sp">Spotlight</span></div>
@@ -640,11 +714,11 @@
             <a href="https://huggingface.co/spaces/haoz19/world-tracing-demo" target="_blank" rel="noopener">Demo</a>
           </div>
         </div>
-      </div>
+      </article>
 
-      <div class="pub">
+      <article class="pub" data-year="2026">
         <a class="pub-img" href="https://snap-research.github.io/RegHead/" target="_blank" rel="noopener">
-          <img loading="lazy" decoding="async" src="assets/img/papers/RegHead.webp" alt="RegHead" />
+          <img loading="lazy" decoding="async" src="assets/img/papers/RegHead.webp" alt="RegHead" width="1000" height="356" />
         </a>
         <div>
           <div class="venue">ECCV 2026</div>
@@ -658,11 +732,11 @@
             <a href="https://github.com/snap-research/RegHead" target="_blank" rel="noopener">Dataset</a>
           </div>
         </div>
-      </div>
+      </article>
 
-      <div class="pub">
+      <article class="pub" data-year="2026">
         <a class="pub-img" href="https://freeorbit4d.vision.ischool.illinois.edu/" target="_blank" rel="noopener">
-          <img loading="lazy" decoding="async" src="assets/img/papers/FreeOrbit4D.webp" alt="FreeOrbit4D" />
+          <img loading="lazy" decoding="async" src="assets/img/papers/FreeOrbit4D.webp" alt="FreeOrbit4D" width="1000" height="641" />
         </a>
         <div>
           <div class="venue">SIGGRAPH 2026</div>
@@ -675,11 +749,11 @@
             <a href="https://github.com/VVeiCao/FreeOrbit4D" target="_blank" rel="noopener">Code <span class="stars" id="s-fo4d"></span></a>
           </div>
         </div>
-      </div>
+      </article>
 
-      <div class="pub">
+      <article class="pub" data-year="2026">
         <a class="pub-img" href="https://haoz19.github.io/RigMo-page/" target="_blank" rel="noopener">
-          <img loading="lazy" decoding="async" src="assets/img/papers/rigmo.webp" alt="RigMo" />
+          <img loading="lazy" decoding="async" src="assets/img/papers/rigmo.webp" alt="RigMo" width="1000" height="562" />
         </a>
         <div>
           <div class="venue">CVPR 2026</div>
@@ -690,11 +764,11 @@
             <a href="https://arxiv.org/abs/2601.06378" target="_blank" rel="noopener">Paper</a>
           </div>
         </div>
-      </div>
+      </article>
 
-      <div class="pub">
+      <article class="pub" data-year="2025">
         <a class="pub-img" href="https://stablepartdiffusion4d.github.io/" target="_blank" rel="noopener">
-          <img loading="lazy" decoding="async" src="assets/img/papers/SP4D.webp" alt="Stable Part Diffusion 4D" />
+          <img loading="lazy" decoding="async" src="assets/img/papers/SP4D.webp" alt="Stable Part Diffusion 4D" width="1000" height="343" />
         </a>
         <div>
           <div class="venue">NeurIPS 2025 <span class="sep">·</span> <span class="sp">Spotlight</span></div>
@@ -707,11 +781,11 @@
             <a href="https://huggingface.co/stabilityai/sp4d" target="_blank" rel="noopener">Model</a>
           </div>
         </div>
-      </div>
+      </article>
 
-      <div class="pub">
+      <article class="pub" data-year="2025">
         <a class="pub-img" href="https://arxiv.org/abs/2509.15123" target="_blank" rel="noopener">
-          <img loading="lazy" decoding="async" src="assets/img/papers/RGB-Only.webp" alt="RGB-Only" />
+          <img loading="lazy" decoding="async" src="assets/img/papers/RGB-Only.webp" alt="RGB-Only" width="1000" height="323" />
         </a>
         <div>
           <div class="venue">NeurIPS 2025 <span class="sep">·</span> <span class="sp">Spotlight</span></div>
@@ -721,11 +795,11 @@
             <a href="https://arxiv.org/abs/2509.15123" target="_blank" rel="noopener">Paper</a>
           </div>
         </div>
-      </div>
+      </article>
 
-      <div class="pub">
+      <article class="pub" data-year="2025">
         <a class="pub-img" href="https://physrig.github.io" target="_blank" rel="noopener">
-          <img loading="lazy" decoding="async" src="assets/img/papers/PhysRig.webp" alt="PhysRig" />
+          <img loading="lazy" decoding="async" src="assets/img/papers/PhysRig.webp" alt="PhysRig" width="1000" height="360" />
         </a>
         <div>
           <div class="venue">ICCV 2025</div>
@@ -736,11 +810,11 @@
             <a href="https://github.com/haoz19/PhysRig" target="_blank" rel="noopener">Code <span class="stars" id="s-physrig"></span></a>
           </div>
         </div>
-      </div>
+      </article>
 
-      <div class="pub">
+      <article class="pub" data-year="2025">
         <a class="pub-img" href="https://boese0601.github.io/magicpose4d/" target="_blank" rel="noopener">
-          <img loading="lazy" decoding="async" src="assets/img/papers/MagicPose4D.webp" alt="MagicPose4D" />
+          <img loading="lazy" decoding="async" src="assets/img/papers/MagicPose4D.webp" alt="MagicPose4D" width="1000" height="500" />
         </a>
         <div>
           <div class="venue">TMLR 2025</div>
@@ -751,11 +825,11 @@
             <a href="https://github.com/haoz19/MagicPose4D" target="_blank" rel="noopener">Code <span class="stars" id="s-mp4d"></span></a>
           </div>
         </div>
-      </div>
+      </article>
 
-      <div class="pub">
+      <article class="pub" data-year="2024">
         <a class="pub-img" href="https://arxiv.org/abs/2405.12607" target="_blank" rel="noopener">
-          <img loading="lazy" decoding="async" src="assets/img/papers/S3O.webp" alt="S3O" />
+          <img loading="lazy" decoding="async" src="assets/img/papers/S3O.webp" alt="S3O" width="1000" height="281" />
         </a>
         <div>
           <div class="venue">ICML 2024</div>
@@ -765,11 +839,11 @@
             <a href="https://arxiv.org/abs/2405.12607" target="_blank" rel="noopener">Paper</a>
           </div>
         </div>
-      </div>
+      </article>
 
-      <div class="pub">
+      <article class="pub" data-year="2024">
         <a class="pub-img" href="https://openreview.net/forum?id=KQ2i6jazVK" target="_blank" rel="noopener">
-          <img loading="lazy" decoding="async" src="assets/img/papers/LIMR.webp" alt="LIMR" />
+          <img loading="lazy" decoding="async" src="assets/img/papers/LIMR.webp" alt="LIMR" width="1000" height="342" />
         </a>
         <div>
           <div class="venue">ICLR 2024</div>
@@ -779,11 +853,11 @@
             <a href="https://openreview.net/forum?id=KQ2i6jazVK" target="_blank" rel="noopener">Paper</a>
           </div>
         </div>
-      </div>
+      </article>
 
-      <div class="pub">
+      <article class="pub" data-year="2024">
         <a class="pub-img" href="https://arxiv.org/abs/2312.05538" target="_blank" rel="noopener">
-          <img loading="lazy" decoding="async" src="assets/img/papers/CSL.webp" alt="CSL" />
+          <img loading="lazy" decoding="async" src="assets/img/papers/CSL.webp" alt="CSL" width="921" height="379" />
         </a>
         <div>
           <div class="venue">AAAI 2024</div>
@@ -793,11 +867,11 @@
             <a href="https://arxiv.org/abs/2312.05538" target="_blank" rel="noopener">Paper</a>
           </div>
         </div>
-      </div>
+      </article>
 
-      <div class="pub">
+      <article class="pub" data-year="2024">
         <a class="pub-img" href="https://openaccess.thecvf.com/content/WACV2024/html/Zhang_Open-NeRF_Towards_Open_Vocabulary_NeRF_Decomposition_WACV_2024_paper.html" target="_blank" rel="noopener">
-          <img loading="lazy" decoding="async" src="assets/img/papers/OpenNeRF.webp" alt="Open-NeRF" />
+          <img loading="lazy" decoding="async" src="assets/img/papers/OpenNeRF.webp" alt="Open-NeRF" width="1000" height="220" />
         </a>
         <div>
           <div class="venue">WACV 2024</div>
@@ -805,6 +879,45 @@
           <p class="auth"><b>Hao Zhang</b>, Fang Li, Narendra Ahuja</p>
           <div class="links">
             <a href="https://openaccess.thecvf.com/content/WACV2024/html/Zhang_Open-NeRF_Towards_Open_Vocabulary_NeRF_Decomposition_WACV_2024_paper.html" target="_blank" rel="noopener">Paper</a>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ===================== Products ===================== -->
+    <section id="products" class="sec">
+      <div class="sec-h">
+        <h2>Products</h2>
+        <span class="sub">World Labs</span>
+      </div>
+
+      <div class="pub">
+        <a class="pub-img" href="https://www.worldlabs.ai/blog/atlas" target="_blank" rel="noopener">
+          <img loading="lazy" decoding="async" src="assets/img/papers/Atlas.webp" alt="Atlas" width="960" height="504" />
+        </a>
+        <div>
+          <div class="venue">World Labs <span class="sep">·</span> Sep 2026</div>
+          <h3><a href="https://www.worldlabs.ai/blog/atlas" target="_blank" rel="noopener">Atlas: A World Model for Spatial Intelligence</a></h3>
+          <p class="note">I co-led <b>Atlas 3D</b> with <a href="https://bardienus.com/" target="_blank" rel="noopener">Bardienus Duisterhof</a> — reconstruction and explicit 3D outputs.</p>
+          <div class="links">
+            <a href="https://www.worldlabs.ai/blog/atlas" target="_blank" rel="noopener">Blog</a>
+            <a href="https://arxiv.org/abs/2612.12474" target="_blank" rel="noopener">Paper</a>
+            <a href="https://atlas.worldlabs.ai" target="_blank" rel="noopener">Try Atlas</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pub">
+        <a class="pub-img" href="https://worldlabs.ai/blog/atlas-realtime" target="_blank" rel="noopener">
+          <img loading="lazy" decoding="async" src="assets/img/papers/Frameboy.webp" alt="Frameboy" width="960" height="540" />
+        </a>
+        <div>
+          <div class="venue">World Labs <span class="sep">·</span> Nov 2026</div>
+          <h3><a href="https://worldlabs.ai/blog/atlas-realtime" target="_blank" rel="noopener">Frameboy: Atlas in Real-time</a></h3>
+          <p class="note">Research preview for exploring Atlas worlds live in the browser at up to 15 fps.</p>
+          <div class="links">
+            <a href="https://worldlabs.ai/blog/atlas-realtime" target="_blank" rel="noopener">Blog</a>
+            <a href="https://frameboy.worldlabs.ai" target="_blank" rel="noopener">Demo</a>
           </div>
         </div>
       </div>
@@ -821,7 +934,7 @@
           <div class="col-h">Experience</div>
 
           <div class="row">
-            <div class="row-logo"><img loading="lazy" decoding="async" src="assets/img/logos/wlt_logo.webp" alt="World Labs" /></div>
+            <div class="row-logo"><img loading="lazy" decoding="async" src="assets/img/logos/wlt_logo.webp" alt="World Labs" width="240" height="68" /></div>
             <div>
               <div class="row-o">AMD Research (World Labs)</div>
               <div class="row-r">Senior Member of Technical Staff <span class="yr">· Present</span></div>
@@ -829,7 +942,7 @@
           </div>
 
           <div class="row">
-            <div class="row-logo"><img loading="lazy" decoding="async" src="assets/img/logos/snap.webp" alt="Snap" /></div>
+            <div class="row-logo"><img loading="lazy" decoding="async" src="assets/img/logos/snap.webp" alt="Snap" width="240" height="240" /></div>
             <div>
               <div class="row-o">Snap Research</div>
               <div class="row-r">Research Scientist Intern <span class="yr">· 2025 Summer – 2025 Dec</span></div>
@@ -837,7 +950,7 @@
           </div>
 
           <div class="row">
-            <div class="row-logo"><img loading="lazy" decoding="async" src="assets/img/logos/stability.webp" alt="Stability AI" /></div>
+            <div class="row-logo"><img loading="lazy" decoding="async" src="assets/img/logos/stability.webp" alt="Stability AI" width="240" height="240" /></div>
             <div>
               <div class="row-o">Stability AI</div>
               <div class="row-r">Research Scientist Intern <span class="yr">· 2024 Fall – 2025 Summer</span></div>
@@ -852,7 +965,8 @@
             </div>
           </div>
 
-          <div id="old-exp" class="hid">
+          <details id="old-exp" class="archive">
+            <summary class="more"><span class="when-closed">Show earlier roles</span><span class="when-open">Show fewer roles</span></summary>
             <div class="row">
               <div class="row-logo txt">SHANGHAI<br/>AI LAB</div>
               <div>
@@ -860,16 +974,14 @@
                 <div class="row-r">Research Intern <span class="yr">· 2021.10 – 2022.06</span></div>
               </div>
             </div>
-          </div>
-
-          <button class="more" type="button" id="exp-more" aria-expanded="false" aria-controls="old-exp">Show earlier roles</button>
+          </details>
         </div>
 
         <div>
           <div class="col-h">Education</div>
 
           <div class="row">
-            <div class="row-logo"><img loading="lazy" decoding="async" src="assets/img/logos/uiuc.webp" alt="UIUC" /></div>
+            <div class="row-logo"><img loading="lazy" decoding="async" src="assets/img/logos/uiuc.webp" alt="UIUC" width="240" height="240" /></div>
             <div>
               <div class="row-o">University of Illinois Urbana-Champaign</div>
               <div class="row-r">Ph.D. in Computer Vision <span class="yr">· 2022 – 2027 (expected)</span></div>
@@ -877,7 +989,7 @@
           </div>
 
           <div class="row">
-            <div class="row-logo"><img loading="lazy" decoding="async" src="assets/img/logos/usc.webp" alt="USC" /></div>
+            <div class="row-logo"><img loading="lazy" decoding="async" src="assets/img/logos/usc.webp" alt="USC" width="240" height="240" /></div>
             <div>
               <div class="row-o">University of Southern California</div>
               <div class="row-r">M.S. in Electrical &amp; Computer Engineering <span class="yr">· 2019 – 2020</span></div>
@@ -885,7 +997,7 @@
           </div>
 
           <div class="row">
-            <div class="row-logo"><img loading="lazy" decoding="async" src="assets/img/logos/CUSZ.webp" alt="CUHK Shenzhen" /></div>
+            <div class="row-logo"><img loading="lazy" decoding="async" src="assets/img/logos/CUSZ.webp" alt="CUHK Shenzhen" width="240" height="170" /></div>
             <div>
               <div class="row-o">CUHK, Shenzhen</div>
               <div class="row-r">Visiting Student <span class="yr">· 2021.03 – 2021.10</span></div>
@@ -893,7 +1005,7 @@
           </div>
 
           <div class="row">
-            <div class="row-logo"><img loading="lazy" decoding="async" src="assets/img/logos/CAUC.webp" alt="CAUC" /></div>
+            <div class="row-logo"><img loading="lazy" decoding="async" src="assets/img/logos/CAUC.webp" alt="CAUC" width="240" height="238" /></div>
             <div>
               <div class="row-o">Civil Aviation University of China</div>
               <div class="row-r">B.S. in Telecommunication Engineering <span class="yr">· 2014 – 2018</span></div>
@@ -929,7 +1041,7 @@
       </div>
 
       <div class="pets">
-        <img loading="lazy" decoding="async" src="assets/img/pets/pets.webp" alt="Fifi and Taotao" />
+        <img loading="lazy" decoding="async" src="assets/img/pets/pets.webp" alt="Fifi and Taotao" width="620" height="828" />
         <div>
           <div class="pet">
             <h3>Fifi</h3>
@@ -955,18 +1067,29 @@
     (function () {
       'use strict';
 
-      /* ---------------------------------------------------- toggles */
-      function toggle(btnId, panelId, openLabel, shutLabel) {
-        var btn = document.getElementById(btnId), panel = document.getElementById(panelId);
-        if (!btn || !panel) return;
-        btn.addEventListener('click', function () {
-          var open = !panel.classList.toggle('hid');
-          btn.setAttribute('aria-expanded', String(open));
-          btn.textContent = open ? openLabel : shutLabel;
+      /* --------------------------------------- publication year filter */
+      var papers = [].slice.call(document.querySelectorAll('#publications article.pub'));
+      var filters = [].slice.call(document.querySelectorAll('.pub-filters button'));
+      var count = document.getElementById('pub-count');
+      function filterPublications(year) {
+        var visible = 0;
+        papers.forEach(function (paper) {
+          paper.hidden = year !== 'all' && paper.dataset.year !== year;
+          if (!paper.hidden) visible++;
         });
+        filters.forEach(function (button) {
+          button.setAttribute('aria-pressed', String(button.dataset.year === year));
+        });
+        count.textContent = visible + (visible === 1 ? ' publication' : ' publications');
       }
-      toggle('news-more', 'old-news', 'Show less', 'Show earlier news');
-      toggle('exp-more', 'old-exp', 'Show less', 'Show earlier roles');
+      filters.forEach(function (button) {
+        button.addEventListener('click', function () {
+          filterPublications(button.dataset.year);
+          spy();
+        });
+      });
+      filterPublications('all');
+      document.getElementById('pub-toolbar').hidden = false;
 
       /* -------------------------------------------------- scrollspy */
       var links = [].slice.call(document.querySelectorAll('.nav-links a'));
@@ -976,7 +1099,11 @@
       function spy() {
         var probe = window.scrollY + 120, at = 0;
         secs.forEach(function (s, i) { if (s.offsetTop <= probe) at = i; });
-        links.forEach(function (a, i) { a.classList.toggle('on', i === at); });
+        links.forEach(function (a, i) {
+          a.classList.toggle('on', i === at);
+          if (i === at) a.setAttribute('aria-current', 'location');
+          else a.removeAttribute('aria-current');
+        });
         pending = false;
       }
 
@@ -985,6 +1112,10 @@
         pending = true;
         requestAnimationFrame(spy);
       }, { passive: true });
+      window.addEventListener('resize', spy);
+      document.querySelectorAll('details').forEach(function (detail) {
+        detail.addEventListener('toggle', spy);
+      });
       spy();
 
       /* ---------------------------------------------------- pet ages */
